@@ -56,6 +56,18 @@ TagManager:
   - name: Enemys
     uniqueID: 33233121
     locked: 0
+  - name: FarBackground
+    uniqueID: 1361341511
+    locked: 0
+  - name: MidBackground
+    uniqueID: 3683206535
+    locked: 0
+  - name: NearBackground
+    uniqueID: 2597555675
+    locked: 0
+  - name: Foreground
+    uniqueID: 2623247851
+    locked: 0
   m_RenderingLayers:
   - Default
   m_MigratedRenderPipelines: []
