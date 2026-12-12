@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class EnemyMovement : MonoBehaviour
@@ -36,24 +35,11 @@ public class EnemyMovement : MonoBehaviour
     // Informa se o inimigo está na pausa para mirar no jogador.
     public bool IsAimingPause => _isAimingPause;
 
-    [Header("Limites da tela")]
-    [SerializeField, Range(0f, 0.2f)]
-    private float _screenBorder = 0.03f;
-
-    [Header("Retorno à tela")]
-    [SerializeField] private float _returnBrakeForce = 12f;
-    [SerializeField] private float _returnThrustForce = 7f;
-    [SerializeField] private float _returnRotationForce = 5f;
-    [SerializeField] private float _returnRotationResponsiveness = 7f;
-
-    private bool _isReturningToScreen;
-
     private Rigidbody2D _rigidbody;
     private PlayerAwarenessController _playerAwarenessController;
     private Animator _animator;
     private float _changeDirectionCooldown;
     private Vector2 _targetDirection;
-    private Camera _camera;
 
     private bool IsChasingPlayer =>
         _playerAwarenessController != null &&
@@ -65,7 +51,6 @@ public class EnemyMovement : MonoBehaviour
         _playerAwarenessController = GetComponent<PlayerAwarenessController>();
         _animator = GetComponentInChildren<Animator>();
         _targetDirection = transform.up;
-        _camera = Camera.main;
     }
 
     private void FixedUpdate()
@@ -82,8 +67,6 @@ public class EnemyMovement : MonoBehaviour
     {
         HandleRandomDirectionChange();
         HandlePlayerTargeting();
-        HandleEnemyOffScreen();
-
     }
 
     private void HandleRandomDirectionChange()
@@ -113,69 +96,6 @@ public class EnemyMovement : MonoBehaviour
         }
     }
 
-    private void HandleEnemyOffScreen()
-    {
-        // Verifica se a câmera principal foi encontrada.
-        if (_camera == null)
-            return;
-
-        // Converte a posição do inimigo para coordenadas da tela.
-        // X e Y ficam entre 0 e 1 enquanto estiver dentro da tela.
-        Vector3 screenPosition =
-            _camera.WorldToViewportPoint(transform.position);
-
-        // Define a distância entre a câmera e o plano do inimigo.
-        float distance = Mathf.Abs(
-            transform.position.z - _camera.transform.position.z
-        );
-
-        // Obtém o centro da tela em coordenadas do mundo.
-        Vector3 screenCenter = _camera.ViewportToWorldPoint(
-            new Vector3(0.5f, 0.5f, distance)
-        );
-
-        // Permite que o inimigo saia um pouco da tela antes de retornar.
-        bool outsideScreen =
-            screenPosition.x < -_screenBorder ||
-            screenPosition.x > 1f + _screenBorder ||
-            screenPosition.y < -_screenBorder ||
-            screenPosition.y > 1f + _screenBorder;
-
-        // Define uma área segura dentro da tela.
-        // O inimigo precisa voltar para essa área para encerrar o retorno.
-        bool safelyInsideScreen =
-            screenPosition.x > _screenBorder &&
-            screenPosition.x < 1f - _screenBorder &&
-            screenPosition.y > _screenBorder &&
-            screenPosition.y < 1f - _screenBorder;
-
-        // Inicia o retorno quando ultrapassa a margem configurada.
-        if (outsideScreen)
-        {
-            _isReturningToScreen = true;
-        }
-
-        // Enquanto estiver retornando, mantém o alvo direcionado ao centro.
-        if (_isReturningToScreen)
-        {
-            // Só encerra o retorno quando estiver novamente dentro da área segura.
-            if (safelyInsideScreen)
-            {
-                _isReturningToScreen = false;
-                return;
-            }
-
-            // Calcula a direção do inimigo até o centro da tela.
-            Vector2 directionToCenter =
-                (Vector2)(screenCenter - transform.position);
-
-            if (directionToCenter.sqrMagnitude > 0.0001f)
-            {
-                _targetDirection = directionToCenter.normalized;
-            }
-        }
-    }
-
     private void RotateTowardsTarget()
     {
         if (_targetDirection.sqrMagnitude < 0.0001f)
@@ -186,18 +106,9 @@ public class EnemyMovement : MonoBehaviour
             _targetDirection
         );
 
-        // Usa uma resposta de rotação mais rápida durante o retorno à tela.
-        float currentRotationResponsiveness = _isReturningToScreen
-            ? _returnRotationResponsiveness
-            : _rotationResponsiveness;
-
-        float currentRotationForce = _isReturningToScreen
-            ? _returnRotationForce
-            : _rotationForce;
-
         // Define uma velocidade de rotação desejada.
         float targetAngularVelocity = Mathf.Clamp(
-            angleToTarget * currentRotationResponsiveness,
+            angleToTarget * _rotationResponsiveness,
             -_maxRotationSpeed,
             _maxRotationSpeed
         );
@@ -215,7 +126,7 @@ public class EnemyMovement : MonoBehaviour
 
         // Aplica torque para orientar a nave na direção desejada.
         _rigidbody.AddTorque(
-            torqueInput * currentRotationForce,
+            torqueInput * _rotationForce,
             ForceMode2D.Force
         );
 
@@ -229,48 +140,6 @@ public class EnemyMovement : MonoBehaviour
 
     private void ApplyThrust()
     {
-        // Durante o retorno à tela, prioriza corrigir a trajetória.
-        if (_isReturningToScreen)
-        {
-            Vector2 returnDirection = _targetDirection.normalized;
-            Vector2 returnVelocity = _rigidbody.linearVelocity;
-            float returnSpeed = returnVelocity.magnitude;
-
-            // Freia movimentos laterais ou que estejam afastando o inimigo do centro.
-            if (returnSpeed > _minSpeedForDriftCorrection)
-            {
-                float returnAlignment = Vector2.Dot(
-                    returnVelocity.normalized,
-                    returnDirection
-                );
-
-                if (returnAlignment < 0.75f)
-                {
-                    _rigidbody.AddForce(
-                        -returnVelocity.normalized * _returnBrakeForce,
-                        ForceMode2D.Force
-                    );
-                }
-            }
-
-            // Aplica propulsão mais forte quando estiver apontado para o centro.
-            float returnAngle = Vector2.Angle(
-                transform.up,
-                returnDirection
-            );
-
-            if (returnAngle <= _thrustAngleTolerance)
-            {
-                _rigidbody.AddForce(
-                    (Vector2)transform.up * _returnThrustForce,
-                    ForceMode2D.Force
-                );
-            }
-
-            // Não executa a propulsão normal enquanto estiver retornando.
-            return;
-        }
-
         // Durante a pausa, o inimigo freia até ficar praticamente parado.
         if (_isAimingPause)
         {
