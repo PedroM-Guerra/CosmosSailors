@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -12,18 +11,13 @@ public class PlayerController : MonoBehaviour
     public float brakeForce = 3f;
 
     private Animator _animator;
-
     private Vector2 _moveInput;
     private Rigidbody2D _rb;
-    private Camera _camera;
-    private Collider2D _collider;
 
     private void Awake()
     {
         _rb = GetComponent<Rigidbody2D>();
         _animator = GetComponentInChildren<Animator>();
-        _camera = Camera.main;
-        _collider = GetComponent<Collider2D>();
     }
 
     private void Update()
@@ -102,111 +96,6 @@ public class PlayerController : MonoBehaviour
             _rb.linearVelocity,
             maxSpeed
         );
-
-        // Impede que a nave saia da tela em qualquer situação,
-        // inclusive quando estiver deslizando sem pressionar W.
-        PreventPlayerGoingOffScreen();
-    }
-
-    private void PreventPlayerGoingOffScreen()
-    {
-        // Verifica se a câmera principal foi encontrada
-        if (_camera == null)
-            return;
-
-        // Calcula a distância entre a câmera e o plano da nave
-        float distance = Mathf.Abs(
-            transform.position.z - _camera.transform.position.z
-        );
-
-        // Converte os cantos da tela para coordenadas do mundo
-        Vector3 bottomLeft = _camera.ViewportToWorldPoint(
-            new Vector3(0f, 0f, distance)
-        );
-
-        Vector3 topRight = _camera.ViewportToWorldPoint(
-            new Vector3(1f, 1f, distance)
-        );
-
-        // Obtém metade do tamanho do Collider2D da nave
-        // para evitar que parte dela ultrapasse os limites da tela.
-        Vector2 extents = _collider != null
-            ? (Vector2)_collider.bounds.extents
-            : Vector2.zero;
-
-        // Define os limites considerando o tamanho da nave
-        float minX = bottomLeft.x + extents.x;
-        float maxX = topRight.x - extents.x;
-        float minY = bottomLeft.y + extents.y;
-        float maxY = topRight.y - extents.y;
-
-        // Guarda a posição e a velocidade atuais
-        Vector2 position = _rb.position;
-        Vector2 velocity = _rb.linearVelocity;
-
-        // Limite esquerdo
-        if (position.x < minX)
-        {
-            position.x = minX;
-
-            // Impede que a nave continue saindo pela esquerda
-            if (velocity.x < 0f)
-                velocity.x = 0f;
-        }
-
-        // Impede que a velocidade leve a nave para fora pela esquerda
-        if (position.x <= minX && velocity.x < 0f)
-            velocity.x = 0f;
-
-        // Limite direito
-        if (position.x > maxX)
-        {
-            position.x = maxX;
-
-            // Impede que a nave continue saindo pela direita
-            if (velocity.x > 0f)
-                velocity.x = 0f;
-        }
-
-        // Impede que a velocidade leve a nave para fora pela direita
-        if (position.x >= maxX && velocity.x > 0f)
-            velocity.x = 0f;
-
-        // Limite inferior
-        if (position.y < minY)
-        {
-            position.y = minY;
-
-            // Impede que a nave continue saindo pela parte inferior
-            if (velocity.y < 0f)
-                velocity.y = 0f;
-        }
-
-        // Impede que a velocidade leve a nave para fora por baixo
-        if (position.y <= minY && velocity.y < 0f)
-            velocity.y = 0f;
-
-        // Limite superior
-        if (position.y > maxY)
-        {
-            position.y = maxY;
-
-            // Impede que a nave continue saindo pela parte superior
-            if (velocity.y > 0f)
-                velocity.y = 0f;
-        }
-
-        // Impede que a velocidade leve a nave para fora por cima
-        if (position.y >= maxY && velocity.y > 0f)
-            velocity.y = 0f;
-
-        // Aplica a posição corrigida, caso a nave tenha ultrapassado
-        // algum limite da tela.
-        _rb.position = position;
-
-        // Zera somente a componente da velocidade que aponta
-        // para fora da tela, preservando o movimento no outro eixo.
-        _rb.linearVelocity = velocity;
     }
 
     private void OnMove(InputValue value)

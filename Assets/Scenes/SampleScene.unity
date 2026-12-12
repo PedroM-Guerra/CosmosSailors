@@ -1359,7 +1359,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 8
+  field of view: 12
   orthographic: 0
   orthographic size: 3.2
   m_Depth: -1
@@ -2409,18 +2409,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 873572968852447649, guid: 3baf605373c527e4abc19d80db4ba8fc, type: 3}
-      propertyPath: m_SortingLayer
-      value: 4
-      objectReference: {fileID: 0}
-    - target: {fileID: 873572968852447649, guid: 3baf605373c527e4abc19d80db4ba8fc, type: 3}
-      propertyPath: m_SortingOrder
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 873572968852447649, guid: 3baf605373c527e4abc19d80db4ba8fc, type: 3}
-      propertyPath: m_SortingLayerID
-      value: -456502399
-      objectReference: {fileID: 0}
+    - target: {fileID: 1035944003776233193, guid: 3baf605373c527e4abc19d80db4ba8fc, type: 3}
+      propertyPath: OnVictory.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1881904856}
+    - target: {fileID: 1035944003776233193, guid: 3baf605373c527e4abc19d80db4ba8fc, type: 3}
+      propertyPath: OnScoreChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 2139753008}
     - target: {fileID: 3884959964527260437, guid: 3baf605373c527e4abc19d80db4ba8fc, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.82
@@ -2465,20 +2461,18 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
-    - target: {fileID: 8158739029679159610, guid: 3baf605373c527e4abc19d80db4ba8fc, type: 3}
-      propertyPath: _timeBetweenShots
-      value: 0.7
-      objectReference: {fileID: 0}
+    - target: {fileID: 6923313181186931449, guid: 3baf605373c527e4abc19d80db4ba8fc, type: 3}
+      propertyPath: OnDied.m_PersistentCalls.m_Calls.Array.data[3].m_Target
+      value: 
+      objectReference: {fileID: 1881904855}
+    - target: {fileID: 6923313181186931449, guid: 3baf605373c527e4abc19d80db4ba8fc, type: 3}
+      propertyPath: OnHealthChanged.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1985558457}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 4331790022440513451, guid: 3baf605373c527e4abc19d80db4ba8fc, type: 3}
-      insertIndex: 4
-      addedObject: {fileID: 1337433361}
-    - targetCorrespondingSourceObject: {fileID: 4331790022440513451, guid: 3baf605373c527e4abc19d80db4ba8fc, type: 3}
-      insertIndex: 5
-      addedObject: {fileID: 1337433365}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3baf605373c527e4abc19d80db4ba8fc, type: 3}
 --- !u!1 &1116909381
 GameObject:
@@ -4459,161 +4453,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ParallaxLayer
   cameraTransform: {fileID: 1610425825}
   parallaxMultiplier: 0.2
---- !u!1 &1337433350 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4331790022440513451, guid: 3baf605373c527e4abc19d80db4ba8fc, type: 3}
-  m_PrefabInstance: {fileID: 1008762377}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1337433356 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8158739029679159610, guid: 3baf605373c527e4abc19d80db4ba8fc, type: 3}
-  m_PrefabInstance: {fileID: 1008762377}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1337433350}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b3b7348931142fe4eb8734d4d3dba868, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerBullet
---- !u!60 &1337433357 stripped
-PolygonCollider2D:
-  m_CorrespondingSourceObject: {fileID: 5378992978851201123, guid: 3baf605373c527e4abc19d80db4ba8fc, type: 3}
-  m_PrefabInstance: {fileID: 1008762377}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1337433359 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: -5101355227384936907, guid: 3baf605373c527e4abc19d80db4ba8fc, type: 3}
-  m_PrefabInstance: {fileID: 1008762377}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1337433350}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bfbb1f6563e981541984121ee00828f3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerController
---- !u!114 &1337433361
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1337433350}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fd625964d0899c343ad841960117fede, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HealthController
-  _currentHealth: 100
-  _maximumhealth: 100
-  OnDied:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1337433359}
-        m_TargetAssemblyTypeName: PlayerController, Assembly-CSharp
-        m_MethodName: set_enabled
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 1337433356}
-        m_TargetAssemblyTypeName: PlayerBullet, Assembly-CSharp
-        m_MethodName: set_enabled
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 1337433357}
-        m_TargetAssemblyTypeName: UnityEngine.PolygonCollider2D, UnityEngine
-        m_MethodName: set_enabled
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 1881904855}
-        m_TargetAssemblyTypeName: GameOverController, Assembly-CSharp
-        m_MethodName: ShowGameOver
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  OnHealthChanged:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1985558457}
-        m_TargetAssemblyTypeName: HealthBarUI, Assembly-CSharp
-        m_MethodName: UpdateHealthBar
-        m_Mode: 2
-        m_Arguments:
-          m_ObjectArgument: {fileID: 1337433361}
-          m_ObjectArgumentAssemblyTypeName: HealthController, Assembly-CSharp
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
---- !u!114 &1337433365
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1337433350}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 34161e4908de46e419d99e394b7c0f7b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ScoreController
-  OnScoreChanged:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 2139753008}
-        m_TargetAssemblyTypeName: ScoreUI, Assembly-CSharp
-        m_MethodName: UpdateScore
-        m_Mode: 2
-        m_Arguments:
-          m_ObjectArgument: {fileID: 1337433365}
-          m_ObjectArgumentAssemblyTypeName: ScoreController, Assembly-CSharp
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  OnVictory:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 1881904856}
-        m_TargetAssemblyTypeName: VictoryController, Assembly-CSharp
-        m_MethodName: ShowVictory
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  _winningScore: 100
 --- !u!4 &1337433368 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3884959964527260437, guid: 3baf605373c527e4abc19d80db4ba8fc, type: 3}
@@ -5051,7 +4890,7 @@ MonoBehaviour:
     LookAtTarget: {fileID: 0}
     CustomLookAtTarget: 0
   Lens:
-    FieldOfView: 8
+    FieldOfView: 12
     OrthographicSize: 3.2
     NearClipPlane: 0.3
     FarClipPlane: 1000
@@ -5099,7 +4938,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineFollow
   TrackerSettings:
     BindingMode: 4
-    PositionDamping: {x: 1, y: 1, z: 1}
+    PositionDamping: {x: 0.2, y: 0.2, z: 0.2}
     AngularDampingMode: 0
     RotationDamping: {x: 1, y: 1, z: 1}
     QuaternionDamping: 1
@@ -5215,6 +5054,22 @@ PrefabInstance:
     - target: {fileID: 8688403888068723143, guid: 40eef8e8ad2ef754e8ff32abf724db72, type: 3}
       propertyPath: m_LocalPosition.y
       value: -4.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 8688403888068723143, guid: 40eef8e8ad2ef754e8ff32abf724db72, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.97360003
+      objectReference: {fileID: 0}
+    - target: {fileID: 8688403888068723143, guid: 40eef8e8ad2ef754e8ff32abf724db72, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8688403888068723143, guid: 40eef8e8ad2ef754e8ff32abf724db72, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.22826098
+      objectReference: {fileID: 0}
+    - target: {fileID: 8688403888068723143, guid: 40eef8e8ad2ef754e8ff32abf724db72, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -333.611
       objectReference: {fileID: 0}
     - target: {fileID: 8758662683840962123, guid: 40eef8e8ad2ef754e8ff32abf724db72, type: 3}
       propertyPath: m_LocalPosition.x
@@ -6232,6 +6087,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: EnemySpawner (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 2301116405738515877, guid: 78ad1f15811362d4bb6e4bc79f187db1, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6439,6 +6298,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: EnemySpawner
       objectReference: {fileID: 0}
+    - target: {fileID: 2301116405738515877, guid: 78ad1f15811362d4bb6e4bc79f187db1, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6449,8 +6312,8 @@ SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 519420032}
-  - {fileID: 1610425825}
   - {fileID: 2022989003}
+  - {fileID: 1610425825}
   - {fileID: 1008762377}
   - {fileID: 1881904854}
   - {fileID: 1585736512}
