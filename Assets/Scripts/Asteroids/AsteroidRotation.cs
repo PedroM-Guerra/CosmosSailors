@@ -7,11 +7,9 @@ public class AsteroidRotation : MonoBehaviour
     [SerializeField] private float maxRotationSpeed = 20f;
 
     [Header("Configurações de profundidade")]
-    [SerializeField] private float minZPositive = 2f;
-    [SerializeField] private float maxZPositive = 5f;
-
-    [SerializeField] private float minZNegative = -4f;
-    [SerializeField] private float maxZNegative = -2f;
+    [Header("Configurações de profundidade")]
+    [SerializeField] private float minZ = 2f;
+    [SerializeField] private float maxZ = 5f;
 
     private Vector3 _rotationAxis;
     private float _rotationSpeed;
@@ -43,19 +41,13 @@ public class AsteroidRotation : MonoBehaviour
 
     private void RandomizeDepth()
     {
-        // Sorteia se o asteroide ficará à frente ou atrás
-        bool positiveZ = Random.value >= 0.5f;
-
-        // Sorteia a posição dentro do intervalo escolhido
-        float randomZ = positiveZ
-            ? Random.Range(minZPositive, maxZPositive)
-            : Random.Range(minZNegative, maxZNegative);
-
         // Preserva as posições X e Y
         Vector3 position = transform.position;
-        position.z = randomZ;
 
-        // Aplica a profundidade apenas uma vez
+        // Sorteia a profundidade inicial
+        position.z = Random.Range(minZ, maxZ);
+
+        // Aplica a posição apenas uma vez
         transform.position = position;
     }
 }
