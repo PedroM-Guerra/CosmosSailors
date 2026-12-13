@@ -211,7 +211,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyShooting
   _bulletPrefab: {fileID: 1622602479405874869, guid: 007bbd71f79a6dc4c9fb253cc94a0c15, type: 3}
-  _bulletSpeed: 3
+  _bulletSpeed: 4
   _bulletOffset: {fileID: 5380764388686424970}
 --- !u!114 &7957930433021899760
 MonoBehaviour:
