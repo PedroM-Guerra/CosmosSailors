@@ -8,4 +8,5 @@ public class HealthBarUI : MonoBehaviour
     {
         _healthBarForeGroundImage.fillAmount = healthController.RemainingHealtPercentage;
     }
+
 }
